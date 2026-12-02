@@ -1,0 +1,41 @@
+# 启动级静态配置。复制为 config.yaml 后修改（config.yaml 已被 .gitignore 忽略）。
+# 运行时可调整的配置（LLM、代理、并发、git 等）保存在数据库中，由前端「设置」页修改；
+# 下方 defaults 仅用于首次启动时初始化。
+server:
+  host: 127.0.0.1
+  port: 8600
+
+storage:
+  # 知识库根目录：采集产出写入此处
+  knowledge_root: ~/docs/知识
+  # 数据目录：sqlite、版本历史；相对路径以本文件所在目录为基准
+  data_dir: ./data
+
+defaults:
+  llm:
+    base_url: http://localhost:7863/v1
+    api_key: ""
+  models:
+    summary: gpt-4o-mini
+    classify: gpt-4o-mini
+    agent: gpt-4o-mini
+    optimize: gpt-4o
+  proxy:
+    mode: custom
+    url: http://127.0.0.1:10808
+    bypass:
+      - localhost
+      - 127.0.0.1
+      - "::1"
+      - "*.local"
+      - "*.cn"
+      - "*.zhihu.com"
+      - "*.baidu.com"
+      - "*.qq.com"
+      - "*.csdn.net"
+      - "*.cnblogs.com"
+      - "*.bilibili.com"
+      - "*.jianshu.com"
+      - "*.yuque.com"
+      - "*.gitee.com"
+      - "*.oschina.net"

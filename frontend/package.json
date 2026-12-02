@@ -1,0 +1,35 @@
+{
+  "name": "knowledge-collect-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vicons/tabler": "^0.13.0",
+    "@vueuse/core": "^11.3.0",
+    "dayjs": "^1.11.13",
+    "diff2html": "^3.4.51",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "naive-ui": "^2.41.0",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.17.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.6.3",
+    "vfonts": "^0.0.3",
+    "vite": "^5.4.21",
+    "vue-tsc": "^2.2.0"
+  },
+  "packageManager": "pnpm@10.26.2+sha1.c9ef373489592dd05d174d2a7cf5a9f4306de94f"
+}

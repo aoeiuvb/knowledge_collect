@@ -1,0 +1,86 @@
+name: knowledge-collect
+
+services:
+  transform-runner:
+    image: ${KC_IMAGE:-knowledge-collect:latest}
+    container_name: ${KC_RUNNER_CONTAINER_NAME:-knowledge-collect-runner}
+    entrypoint: ["python", "-m", "app.services.transform_runner"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: "512m"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      KC_RUNNER_PORT: "8601"
+      PYTHONDONTWRITEBYTECODE: "1"
+    networks:
+      - sandbox_net
+    healthcheck:
+      test: ["CMD-SHELL", "curl --noproxy '*' -fsS http://127.0.0.1:8601/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  knowledge-collect:
+    image: ${KC_IMAGE:-knowledge-collect:latest}
+    container_name: ${KC_CONTAINER_NAME:-knowledge-collect}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+        NPM_REGISTRY: ${NPM_REGISTRY:-}
+        PREFETCH_CAMOUFOX: ${PREFETCH_CAMOUFOX:-false}
+    depends_on:
+      transform-runner:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    shm_size: "1gb"
+    ports:
+      - "${KC_BIND_HOST:-127.0.0.1}:${KC_PORT:-8600}:${KC_PORT:-8600}"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      KC_PORT: ${KC_PORT:-8600}
+      KC_CONFIG: /app/backend/config.yaml
+      KC_DATA_DIR: /app/backend/data
+      KC_KNOWLEDGE_ROOT: /docs/知识
+      KC_TRANSFORM_RUNNER_URL: http://transform-runner:8601
+      KC_PORT_FORWARDS: ${KC_PORT_FORWARDS:-}
+      KC_SKIP_CAMOUFOX_FETCH: ${KC_SKIP_CAMOUFOX_FETCH:-0}
+    volumes:
+      - ${KC_CONFIG_FILE:-./backend/config.yaml}:/app/backend/config.yaml:ro
+      - ${KC_DATA_HOST_DIR:-./backend/data}:/app/backend/data
+      - ${KC_KNOWLEDGE_HOST_DIR:-./.docker-data/知识}:/docs/知识
+      - ${KC_CAMOUFOX_CACHE_DIR:-./.docker-cache/camoufox}:/cache/camoufox:${KC_CAMOUFOX_MOUNT_MODE:-ro}
+    networks:
+      - default
+      - sandbox_net
+    healthcheck:
+      test: ["CMD-SHELL", "curl --noproxy '*' -fsS http://127.0.0.1:${KC_PORT:-8600}/api/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  sandbox_net:
+    internal: true

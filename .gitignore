@@ -1,0 +1,21 @@
+backend/.venv/
+backend/data/
+backend/config.yaml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.log
+.shots/
+.env
+docker-compose.override.yml
+.docker-cache/
+.docker-data/
+
+# 本地打包与内部资料（不对外开源）
+*.tar.xz
+*.tar.gz
+docs/superpowers/
+.idea/
+.DS_Store

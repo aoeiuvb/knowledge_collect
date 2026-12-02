@@ -1,0 +1,18 @@
+fastapi==0.115.*
+uvicorn[standard]
+pydantic-settings
+sqlalchemy[asyncio]==2.0.*
+aiosqlite
+httpx
+curl_cffi==0.17.*
+camoufox[geoip]==0.5.*
+trafilatura==2.4.*
+markdownify
+beautifulsoup4
+lxml
+apscheduler==3.11.*
+pyyaml
+sse-starlette
+# 测试
+pytest
+pytest-asyncio
